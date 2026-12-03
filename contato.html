@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fale com o Café Ladrilho e faça o pedido de reserva de uma mesa.">
+  <title>Contato e reservas | Café Ladrilho</title>
+</head>
+<body>
+  <a href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header>
+    <a href="index.html">
+      <img src="img/logo.svg" alt="" width="48" height="48">
+      Café Ladrilho
+    </a>
+    <p>Café e padaria artesanal desde 2009</p>
+
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="cardapio.html">Cardápio</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="localizacao.html">Localização e horários</a></li>
+        <li><a href="contato.html" aria-current="page">Contato e reservas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <h1>Contato e reservas</h1>
+    <p>Quer reservar uma mesa, encomendar pães ou tirar uma dúvida? Escolha a forma que preferir.</p>
+
+    <section aria-labelledby="titulo-fale">
+      <h2 id="titulo-fale">Fale conosco</h2>
+      <p>E-mail: <a href="mailto:contato@cafeladrilho.example">contato@cafeladrilho.example</a></p>
+      <p>Pessoalmente: <a href="localizacao.html">veja o endereço e os horários</a>.</p>
+    </section>
+
+    <section aria-labelledby="titulo-reserva">
+      <h2 id="titulo-reserva">Reserve uma mesa</h2>
+      <p>Os campos marcados com “(obrigatório)” precisam ser preenchidos.</p>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Seus dados</legend>
+
+          <p>
+            <label for="nome">Nome completo (obrigatório)</label><br>
+            <input type="text" id="nome" name="nome" autocomplete="name" minlength="3" required>
+          </p>
+
+          <p>
+            <label for="email">E-mail (obrigatório)</label><br>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </p>
+
+          <p>
+            <label for="telefone">Telefone com DDD</label><br>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel"
+                   pattern="\(?[0-9]{2}\)? ?[0-9]{4,5}-?[0-9]{4}"
+                   title="Formato: (11) 91234-5678"
+                   aria-describedby="dica-telefone"><br>
+            <small id="dica-telefone">Exemplo: (11) 91234-5678</small>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sua reserva</legend>
+
+          <p>
+            <label for="data">Data (obrigatório)</label><br>
+            <input type="date" id="data" name="data" required>
+          </p>
+
+          <p>
+            <label for="horario">Horário (obrigatório)</label><br>
+            <input type="time" id="horario" name="horario" min="07:00" max="18:00" required
+                   aria-describedby="dica-horario"><br>
+            <small id="dica-horario">Reservas entre 7h e 18h.</small>
+          </p>
+
+          <p>
+            <label for="pessoas">Número de pessoas (obrigatório)</label><br>
+            <input type="number" id="pessoas" name="pessoas" min="1" max="12" value="2" required
+                   aria-describedby="dica-pessoas"><br>
+            <small id="dica-pessoas">De 1 a 12 pessoas. Para grupos maiores, escreva para o nosso e-mail.</small>
+          </p>
+
+          <p>
+            <label for="ocasiao">Ocasião</label><br>
+            <select id="ocasiao" name="ocasiao">
+              <option value="">Nenhuma em especial</option>
+              <option value="aniversario">Aniversário</option>
+              <option value="reuniao">Reunião de trabalho</option>
+              <option value="encontro">Encontro com amigos</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="observacoes">Observações</label><br>
+            <textarea id="observacoes" name="observacoes" rows="4" cols="40" maxlength="300"
+                      aria-describedby="dica-observacoes"></textarea><br>
+            <small id="dica-observacoes">Restrições alimentares, cadeira de bebê etc. Até 300 caracteres.</small>
+          </p>
+        </fieldset>
+
+        <p>
+          <input type="checkbox" id="confirmacao" name="confirmacao" required>
+          <label for="confirmacao">Concordo em receber a confirmação da reserva por e-mail (obrigatório)</label>
+        </p>
+
+        <p>
+          <button type="submit">Enviar pedido de reserva</button>
+        </p>
+      </form>
+    </section>
+
+    <aside aria-labelledby="titulo-como-funciona">
+      <h2 id="titulo-como-funciona">Como funciona a reserva</h2>
+      <ol>
+        <li>Você envia o pedido pelo formulário.</li>
+        <li>Respondemos por e-mail em até um dia útil.</li>
+        <li>A mesa fica guardada por 15 minutos após o horário marcado.</li>
+      </ol>
+    </aside>
+  </main>
+
+  <footer>
+    <p><strong>Café Ladrilho</strong>, Rua das Acácias, 123, Centro.</p>
+    <p>Aberto de terça a domingo. <a href="localizacao.html">Ver todos os horários</a>.</p>
+    <p><small>Projeto acadêmico: o Café Ladrilho é um negócio fictício. © 2026.</small></p>
+  </footer>
+</body>
+</html>

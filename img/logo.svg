@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="fundo" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#2f6b55"/>
+      <stop offset="1" stop-color="#173a2e"/>
+    </radialGradient>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6dc8a"/>
+      <stop offset="0.5" stop-color="#c9973a"/>
+      <stop offset="1" stop-color="#f0cf74"/>
+    </linearGradient>
+    <radialGradient id="grao" cx="0.38" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#9b5a2b"/>
+      <stop offset="0.6" stop-color="#6a3517"/>
+      <stop offset="1" stop-color="#3d1c0a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fundo verde escuro com borda dourada -->
+  <circle cx="24" cy="24" r="22.5" fill="url(#ouro)"/>
+  <circle cx="24" cy="24" r="20" fill="url(#fundo)"/>
+  <circle cx="24" cy="24" r="18" fill="none" stroke="#e2bd62" stroke-width="0.6" opacity="0.7"/>
+
+  <!-- Grão de café -->
+  <g transform="rotate(-30 24 24)">
+    <ellipse cx="24.6" cy="25.2" rx="9.5" ry="13" fill="#0e241c" opacity="0.45"/>
+    <ellipse cx="24" cy="24" rx="9.5" ry="13" fill="url(#grao)"/>
+    <path d="M24 11.5 C19.5 17 28.5 22 24 26 C19.5 30 28.5 32 24 36.5" fill="none" stroke="#2a1205" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="20" cy="18.5" rx="2.6" ry="4.8" fill="#c58a57" opacity="0.45"/>
+  </g>
+</svg>

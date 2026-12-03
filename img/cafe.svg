@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <linearGradient id="parede" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8ecda"/>
+      <stop offset="1" stop-color="#ead0aa"/>
+    </linearGradient>
+    <linearGradient id="mesa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a86b3d"/>
+      <stop offset="1" stop-color="#6b3c1f"/>
+    </linearGradient>
+    <linearGradient id="loucaH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ddd5c9"/>
+      <stop offset="0.3" stop-color="#ffffff"/>
+      <stop offset="0.75" stop-color="#f1ece4"/>
+      <stop offset="1" stop-color="#c4b9a8"/>
+    </linearGradient>
+    <radialGradient id="cafe" cx="0.42" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#9a5c2c"/>
+      <stop offset="0.55" stop-color="#4f2711"/>
+      <stop offset="1" stop-color="#2a1306"/>
+    </radialGradient>
+    <linearGradient id="vapor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="luz" cx="0.8" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#fff6e0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff6e0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="desfoque" x="-30%" y="-100%" width="160%" height="300%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- Parede e luz da janela -->
+  <rect width="320" height="320" fill="url(#parede)"/>
+  <rect width="320" height="320" fill="url(#luz)"/>
+
+  <!-- Mesa de madeira -->
+  <rect y="212" width="320" height="108" fill="url(#mesa)"/>
+  <rect y="212" width="320" height="4" fill="#c58a57"/>
+  <path d="M0 246 C90 240 170 252 320 242" fill="none" stroke="#4e2a14" stroke-opacity="0.3" stroke-width="2"/>
+  <path d="M0 282 C110 276 200 290 320 280" fill="none" stroke="#4e2a14" stroke-opacity="0.25" stroke-width="2"/>
+  <path d="M0 308 C80 302 230 314 320 306" fill="none" stroke="#4e2a14" stroke-opacity="0.2" stroke-width="2"/>
+
+  <!-- Grãos de café -->
+  <g transform="translate(46 286) rotate(-25)">
+    <ellipse rx="13" ry="9" fill="#4a2410"/>
+    <ellipse rx="9" ry="5" cx="-2" cy="-2" fill="#6e3a1a"/>
+    <path d="M-11 1 C-4 -4 4 5 11 -1" fill="none" stroke="#2a1306" stroke-width="2"/>
+  </g>
+  <g transform="translate(76 300) rotate(20)">
+    <ellipse rx="12" ry="8" fill="#4a2410"/>
+    <ellipse rx="8" ry="4" cx="-2" cy="-2" fill="#6e3a1a"/>
+    <path d="M-10 1 C-4 -4 4 5 10 -1" fill="none" stroke="#2a1306" stroke-width="2"/>
+  </g>
+  <g transform="translate(272 292) rotate(35)">
+    <ellipse rx="13" ry="9" fill="#4a2410"/>
+    <ellipse rx="9" ry="5" cx="-2" cy="-2" fill="#6e3a1a"/>
+    <path d="M-11 1 C-4 -4 4 5 11 -1" fill="none" stroke="#2a1306" stroke-width="2"/>
+  </g>
+
+  <!-- Sombra do conjunto -->
+  <ellipse cx="166" cy="262" rx="118" ry="16" fill="#2e160a" opacity="0.4" filter="url(#desfoque)"/>
+
+  <!-- Pires -->
+  <ellipse cx="160" cy="252" rx="114" ry="24" fill="#b9ad9b"/>
+  <ellipse cx="160" cy="247" rx="114" ry="23" fill="url(#loucaH)"/>
+  <ellipse cx="160" cy="245" rx="72" ry="12" fill="#ddd5c9"/>
+
+  <!-- Alça da xícara -->
+  <path d="M220 158 C266 152 268 214 218 216" fill="none" stroke="#b9ad9b" stroke-width="20" stroke-linecap="round"/>
+  <path d="M220 158 C262 154 264 212 218 214" fill="none" stroke="#f4f0ea" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Corpo da xícara -->
+  <path d="M94 138 L226 138 C226 204 206 242 160 244 C114 242 94 204 94 138 Z" fill="url(#loucaH)"/>
+  <path d="M108 156 C110 198 122 222 140 232" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Borda e café -->
+  <ellipse cx="160" cy="138" rx="66" ry="15" fill="#f7f4ef"/>
+  <ellipse cx="160" cy="139" rx="59" ry="11.5" fill="url(#cafe)"/>
+  <ellipse cx="146" cy="136" rx="20" ry="3" fill="#d39a62" opacity="0.45"/>
+
+  <!-- Vapor -->
+  <path d="M136 120 C120 100 152 88 136 64 C126 48 142 38 138 24" fill="none" stroke="url(#vapor)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M164 118 C150 98 180 86 166 60 C158 46 172 36 168 22" fill="none" stroke="url(#vapor)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M190 122 C178 104 202 94 190 74" fill="none" stroke="url(#vapor)" stroke-width="5" stroke-linecap="round"/>
+</svg>
