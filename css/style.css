@@ -1,0 +1,676 @@
+/* ==========================================================
+   Café Ladrilho: folha de estilo única (Entrega 2)
+   Abordagem mobile-first: o CSS base é para telas pequenas e
+   as media queries no fim do arquivo acrescentam o layout
+   de tablet (a partir de 700px) e desktop (a partir de 1000px).
+   ========================================================== */
+
+/* ---------- 1. Variáveis (cores tiradas do logo) ---------- */
+:root {
+  --creme: #faf6ef;
+  --papel: #fffdf9;
+  --borda: #e6dccd;
+  --texto: #2b2420;
+  --texto-suave: #5d544c;
+  --verde: #2f6b55;
+  --verde-escuro: #173a2e;
+  --dourado: #c9973a;
+  --dourado-claro: #f0cf74;
+  --cafe: #6b3f22;
+
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-titulo: Georgia, "Times New Roman", serif;
+
+  --largura-max: 1100px;
+  --raio: 12px;
+  --sombra: 0 2px 10px rgba(43, 36, 32, 0.08);
+  /* Margem lateral que centraliza o conteúdo sem precisar de div extra */
+  --respiro: max(1rem, (100% - var(--largura-max)) / 2);
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--creme);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.25;
+  color: var(--verde-escuro);
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+  margin: 0 0 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+
+a {
+  color: var(--verde);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--verde-escuro);
+  text-decoration-thickness: 2px;
+}
+
+/* Foco bem visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Preço destacado em todas as páginas */
+data {
+  font-weight: 700;
+  color: var(--cafe);
+}
+
+/* ---------- 3. Link "Pular para o conteúdo" ---------- */
+/* Fica fora da tela e só aparece quando recebe o foco */
+.pular {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background-color: var(--dourado-claro);
+  color: var(--verde-escuro);
+  font-weight: 700;
+  border-radius: 6px;
+  transform: translateY(-200%);
+}
+
+.pular:focus {
+  transform: translateY(0);
+}
+
+/* ---------- 4. Cabeçalho ---------- */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem var(--respiro);
+  background-color: var(--verde-escuro);
+  color: var(--creme);
+  border-bottom: 5px solid var(--dourado);
+  text-align: center;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--creme);
+  text-decoration: none;
+}
+
+.marca:hover {
+  color: var(--dourado-claro);
+}
+
+header > p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--dourado-claro);
+}
+
+/* Menu principal: links em linha que quebram quando falta espaço */
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+header nav a {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  color: var(--creme);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+header nav a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--creme);
+}
+
+/* Página atual: usa o aria-current que já existia no HTML */
+header nav a[aria-current="page"] {
+  background-color: var(--dourado);
+  color: var(--verde-escuro);
+  font-weight: 700;
+}
+
+/* ---------- 5. Conteúdo principal ---------- */
+main {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+main > section,
+.lado-a-lado > section {
+  margin-bottom: 2.5rem;
+}
+
+/* Grade de cartões: o número de colunas se ajusta sozinho à largura */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Título e parágrafos soltos da seção ocupam a linha inteira */
+.grade > h2,
+.grade > p {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.grade > article {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background-color: var(--papel);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--verde);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.grade > article p {
+  margin: 0 0 0.5rem;
+}
+
+.grade > article img {
+  align-self: center;
+  margin-bottom: 0.75rem;
+  border-radius: var(--raio);
+}
+
+/* Duas seções que ficam lado a lado no desktop */
+.lado-a-lado {
+  display: grid;
+  gap: 0 2rem;
+}
+
+/* aside: caixa de destaque, usada em todas as páginas */
+aside {
+  padding: 1.5rem;
+  background-color: #f3ead9;
+  border-left: 6px solid var(--dourado);
+  border-radius: var(--raio);
+}
+
+aside h2 {
+  font-size: 1.3rem;
+}
+
+aside p:last-child,
+aside ul:last-child,
+aside ol:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 6. Início ---------- */
+/* Faixa de abertura com um padrão que lembra ladrilho hidráulico */
+.hero {
+  margin-bottom: 2.5rem;
+  padding: 2rem 1.5rem;
+  border-radius: var(--raio);
+  color: var(--creme);
+  background-color: var(--verde-escuro);
+  background-image:
+    radial-gradient(circle, rgba(201, 151, 58, 0.22) 0 22%, transparent 23%),
+    repeating-conic-gradient(rgba(255, 255, 255, 0.05) 0 25%, transparent 0 50%);
+  background-size: 48px 48px;
+}
+
+.hero h1 {
+  color: var(--creme);
+}
+
+.hero p {
+  max-width: 60ch;
+  font-size: 1.05rem;
+}
+
+/* Os dois links da chamada viram botões */
+.hero a {
+  display: inline-block;
+  margin: 0.25rem 0;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  background-color: var(--dourado);
+  color: var(--verde-escuro);
+}
+
+.hero a:hover {
+  background-color: var(--dourado-claro);
+  color: var(--verde-escuro);
+}
+
+.hero a + a {
+  background-color: transparent;
+  color: var(--creme);
+  border: 2px solid var(--dourado);
+}
+
+/* ---------- 7. Cardápio ---------- */
+/* Atalhos para as categorias em formato de "pílula" */
+.categorias ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.categorias a {
+  display: block;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--verde);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.categorias a:hover {
+  background-color: var(--verde);
+  color: var(--creme);
+}
+
+/* O título não fica escondido atrás do topo ao clicar no atalho */
+section h2[id] {
+  scroll-margin-top: 1rem;
+}
+
+/* ---------- 8. Sobre ---------- */
+.historia figure {
+  margin: 0 0 1rem;
+}
+
+.historia figure img {
+  display: block;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--texto-suave);
+}
+
+.valores ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.valores li {
+  padding: 1rem;
+  background-color: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.valores strong {
+  display: block;
+  color: var(--verde);
+}
+
+.numeros ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.numeros li {
+  flex: 1 1 160px;
+  padding: 1rem;
+  text-align: center;
+  font-weight: 700;
+  background-color: var(--papel);
+  border-radius: var(--raio);
+}
+
+/* ---------- 9. Localização ---------- */
+address {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  font-style: normal;
+  background-color: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+table {
+  width: 100%;
+  max-width: 640px;
+  border-collapse: collapse;
+  background-color: var(--papel);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+caption {
+  margin-bottom: 0.5rem;
+  text-align: left;
+  color: var(--texto-suave);
+}
+
+th,
+td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+}
+
+thead th {
+  background-color: var(--verde);
+  color: var(--creme);
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f6f0e4;
+}
+
+/* ---------- 10. Contato e formulário ---------- */
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+legend {
+  padding: 0 0.4rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--verde-escuro);
+}
+
+/* Rótulo, campo e dica um embaixo do outro (substitui os <br>) */
+fieldset label,
+fieldset small {
+  display: block;
+}
+
+fieldset label {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+small {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  color: var(--texto);
+  background-color: #fff;
+  border: 1px solid #b9ad9c;
+  border-radius: 8px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--verde);
+  outline-offset: 1px;
+}
+
+/* Checkbox e texto alinhados na mesma linha */
+form > p:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.2rem;
+  accent-color: var(--verde);
+}
+
+button {
+  width: 100%;
+  padding: 0.8rem 1.5rem;
+  font-weight: 700;
+  color: var(--creme);
+  background-color: var(--verde);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--verde-escuro);
+}
+
+.fale {
+  padding: 1.25rem;
+  background-color: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.fale p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 11. Rodapé ---------- */
+footer {
+  padding: 2rem var(--respiro);
+  background-color: var(--verde-escuro);
+  color: var(--creme);
+  border-top: 5px solid var(--dourado);
+  text-align: center;
+}
+
+footer p {
+  margin: 0.3rem 0;
+}
+
+footer a {
+  color: var(--dourado-claro);
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+/* ==========================================================
+   12. Media queries
+   ========================================================== */
+
+/* Tablet: a partir de 700px */
+@media (min-width: 700px) {
+  main {
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  .hero {
+    padding: 3rem 2.5rem;
+  }
+
+  .lado-a-lado {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Sobre: foto à esquerda e texto à direita */
+  .historia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2rem;
+    align-items: start;
+  }
+
+  .historia h2 {
+    grid-column: 1 / -1;
+  }
+
+  .historia figure {
+    grid-row: span 3;
+  }
+
+  /* Formulário: os dois grupos de campos lado a lado */
+  form {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  form > p {
+    grid-column: 1 / -1;
+  }
+
+  button {
+    width: auto;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    text-align: left;
+  }
+
+  footer p:last-child {
+    flex-basis: 100%;
+  }
+}
+
+/* Desktop: a partir de 1000px */
+@media (min-width: 1000px) {
+  /* Marca e slogan à esquerda, menu à direita */
+  header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "marca  menu"
+      "slogan menu";
+    align-items: center;
+    column-gap: 2rem;
+    text-align: left;
+  }
+
+  .marca {
+    grid-area: marca;
+  }
+
+  header > p {
+    grid-area: slogan;
+  }
+
+  header nav {
+    grid-area: menu;
+  }
+
+  header nav ul {
+    justify-content: flex-end;
+    margin: 0;
+  }
+
+  /* Contato: bloco "Fale conosco" ao lado do formulário */
+  main:has(.fale) {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0 2.5rem;
+    align-items: start;
+  }
+
+  main:has(.fale) > h1,
+  main:has(.fale) > p,
+  main:has(.fale) > aside {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

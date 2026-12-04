@@ -89,3 +89,54 @@ São decisões discutíveis no código gerado. Avalie cada uma e, se concordar q
 - **Logo com `alt=""`:** a justificativa está no README. Você concorda? Que outra opção existe?
 - **Links repetidos no rodapé e no menu:** "Ver todos os horários" aparece em todas as páginas, inclusive na própria página de horários. Faz sentido?
 - **`<br>` dentro dos campos do formulário:** é estrutura ou apresentação? Vai continuar necessário quando houver CSS na Entrega 2?
+
+---
+
+# Registro de Uso de IA: Entrega 2 (Estilo e responsividade)
+
+**Ferramenta:** Claude Code (Anthropic), modelo Claude Opus 5.5
+**Data:** 03/12/2026
+
+## 1. Mapeamento de uso
+
+| Parte do projeto | Uso de IA |
+|---|---|
+| `css/style.css` | Gerado pela IA |
+| Classes e `div` de layout nos HTML (`.hero`, `.lado-a-lado`, `.grade` etc.) e `<link>` do CSS | Feitos pela IA |
+| Remoção dos `<br>` do formulário em `contato.html` | Feita pela IA |
+| Seção de CSS no `README.md` | Gerada pela IA |
+| Revisão e alterações da seção 3 | **Feitas por mim (estudante)** |
+
+## 2. Prompts utilizados (na íntegra)
+
+**Prompt 1:** (com o texto da página da Entrega 2 colado junto)
+```
+faz a entrega 2
+```
+
+Texto colado:
+```
+O que deve ter nesta entrega:
+Aplicar os estilos utilizando CSS:
+Aplicar estilos utilizando CSS, aplicar responsividade (flexbox, grid, media queries)
+
+Formato de Entrega
+Enviar o link do repositório GitHub, a entrega deve corresponder a uma branch ou tag específica no repositório, para esta entrega use o nome da branch como entrega-2
+```
+
+## 3. Revisão técnica (mínimo de 3 alterações)
+
+### Alteração 1
+- **O que a IA gerou:**
+- **O que foi alterado:**
+- **Por que foi alterado:**
+
+### Alteração 2
+- **O que a IA gerou:**
+- **O que foi alterado:**
+- **Por que foi alterado:**
+
+### Alteração 3
+- **O que a IA gerou:**
+- **O que foi alterado:**
+- **Por que foi alterado:**

@@ -2,7 +2,7 @@
 
 Site multipágina de um pequeno negócio local (tema 2 das sugestões): uma padaria e cafeteria **fictícia**.
 
-Entrega atual: **Entrega 1 (Esqueleto Semântico)**, só HTML, sem nenhum CSS.
+Entrega atual: **Entrega 2 (Estilo e responsividade)**, com CSS, flexbox, grid e media queries.
 
 ## Páginas
 
@@ -25,6 +25,8 @@ São 5 páginas HTML independentes (o mínimo exigido é 4), ligadas pelo mesmo 
 ├── sobre.html
 ├── localizacao.html
 ├── contato.html
+├── css/
+│   └── style.css
 ├── img/
 │   ├── logo.svg
 │   ├── cafe.svg
@@ -44,6 +46,19 @@ São 5 páginas HTML independentes (o mínimo exigido é 4), ligadas pelo mesmo 
 - **Preços com `<data value>`** e **horários com `<time datetime>`:** valores legíveis por máquina.
 - **Horários em `<table>`** com `caption` e `th scope`: é um dado tabular de verdade, e não uma tabela usada para layout.
 - **Endereço em `<address>`:** informação de contato do negócio.
+
+## Entrega 2: CSS e responsividade
+
+Todo o estilo fica em um único arquivo, `css/style.css`, ligado em todas as páginas com `<link rel="stylesheet">`.
+
+- **Mobile-first:** o CSS base é para celular e duas media queries acrescentam o layout maior: `min-width: 700px` (tablet) e `min-width: 1000px` (desktop).
+- **Variáveis CSS (`:root`):** as cores saíram do logo (verde-escuro, dourado e marrom de café) e ficam num lugar só.
+- **Flexbox:** menu principal, atalhos de categoria do cardápio, "em números" da página Sobre, checkbox do formulário e rodapé.
+- **Grid:** grade de cartões com `repeat(auto-fill, minmax(240px, 1fr))` (destaques, cardápio e equipe), seções lado a lado, foto e texto na página Sobre, os dois grupos do formulário e o cabeçalho no desktop (com `grid-template-areas`).
+- **Sem div só por estilo onde dava pra evitar:** o conteúdo é centralizado com `max-width` no `main` e com um `padding` calculado no `header` e no `footer`. Só entraram dois wrappers (`.hero` e `.lado-a-lado`), que são `div` sem significado semântico.
+- **`<br>` removidos do formulário:** rótulo, campo e dica agora ficam um embaixo do outro via `display: block` no CSS, porque quebra de linha ali era apresentação e não conteúdo. Os `<br>` do `address` ficaram, porque as linhas do endereço fazem parte do conteúdo.
+- **Acessibilidade mantida:** foco visível com `:focus-visible`, skip link que aparece ao receber foco, página atual destacada usando o `aria-current` que já existia, contraste do texto acima de 4,5:1 e `prefers-reduced-motion` para desligar a rolagem suave.
+- **Tamanhos fluidos:** títulos com `clamp()` e imagens com `max-width: 100%`, então nada estoura a largura da tela no celular.
 
 ## Hierarquia de headings
 
@@ -77,6 +92,8 @@ Nenhuma página pula níveis (não existe h1 → h3).
 2. Aperte **Tab** uma vez: o primeiro foco é o link "Pular para o conteúdo principal".
 3. Navegue entre as 5 páginas pelo menu.
 4. Valide cada página em <https://validator.w3.org/#validate_by_upload>.
+5. Diminua a largura da janela (ou use o modo responsivo do DevTools, F12): o layout muda em 700px e em 1000px, sem rolagem horizontal.
+6. Valide o CSS em <https://jigsaw.w3.org/css-validator/#validate_by_upload>.
 
 ## Entregas
 
@@ -86,4 +103,4 @@ Nenhuma página pula níveis (não existe h1 → h3).
 | `entrega-2` | Estilo e responsividade (CSS) |
 | `entrega-3` | Formulário e refinamento |
 
-O registro de uso de IA desta entrega está em [`REGISTRO-IA.md`](REGISTRO-IA.md).
+O registro de uso de IA das entregas está em [`REGISTRO-IA.md`](REGISTRO-IA.md).
