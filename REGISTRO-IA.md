@@ -140,3 +140,28 @@ Enviar o link do repositório GitHub, a entrega deve corresponder a uma branch o
 - **O que a IA gerou:**
 - **O que foi alterado:**
 - **Por que foi alterado:**
+
+---
+
+# Registro de Uso de IA: Entrega 3 (Publicação)
+
+**Ferramenta:** Claude Code (Anthropic), modelo Claude Opus 5.5
+**Data:** 03/12/2026
+
+## 1. Mapeamento de uso
+
+| Parte do projeto | Uso de IA |
+|---|---|
+| Ativação do GitHub Pages (branch `main`, pasta raiz) | Feita pela IA via GitHub CLI |
+| Link do site e tabela de entregas no `README.md` | Atualizados pela IA |
+
+## 2. Prompts utilizados (na íntegra)
+
+**Prompt 1:** (só o texto da página da Entrega 3, colado)
+```
+O que deve ter nesta entrega:
+Trabalho completo publicado via github pages.
+
+Formato de Entrega
+Enviar o link do trabalho publicado.
+```

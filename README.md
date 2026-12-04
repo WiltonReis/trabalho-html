@@ -2,7 +2,9 @@
 
 Site multipágina de um pequeno negócio local (tema 2 das sugestões): uma padaria e cafeteria **fictícia**.
 
-Entrega atual: **Entrega 2 (Estilo e responsividade)**, com CSS, flexbox, grid e media queries.
+Entrega atual: **Entrega 3 (Publicação)**, o trabalho completo publicado no GitHub Pages.
+
+**Site publicado:** <https://wiltonreis.github.io/trabalho-html/>
 
 ## Páginas
 
@@ -88,7 +90,7 @@ Nenhuma página pula níveis (não existe h1 → h3).
 
 ## Como testar
 
-1. Abra `index.html` no navegador (não precisa de servidor).
+1. Acesse o site publicado (https://wiltonreis.github.io/trabalho-html/) ou abra `index.html` no navegador (não precisa de servidor).
 2. Aperte **Tab** uma vez: o primeiro foco é o link "Pular para o conteúdo principal".
 3. Navegue entre as 5 páginas pelo menu.
 4. Valide cada página em <https://validator.w3.org/#validate_by_upload>.
@@ -101,6 +103,6 @@ Nenhuma página pula níveis (não existe h1 → h3).
 |---|---|
 | `entrega-1` | Esqueleto semântico (HTML puro) |
 | `entrega-2` | Estilo e responsividade (CSS) |
-| `entrega-3` | Formulário e refinamento |
+| `entrega-3` | Trabalho completo publicado no GitHub Pages |
 
 O registro de uso de IA das entregas está em [`REGISTRO-IA.md`](REGISTRO-IA.md).
